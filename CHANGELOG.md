@@ -1,5 +1,9 @@
 # Change log
 
+## 1.1.0 - 2026-12-11
+
+Owner approved publication after reviewing the guide and restored Keychron badges. Promote the reviewed rc.2 functionality to production with the stable v1.1.0 label. All 94 command-group method panels, 288 method notes, selected 3D concepts and Keychron reference badges are included. Data and real Chrome regression checks passed before publication. NX application verification and the inherited-content technical audit remain outside the verified scope of this release.
+
 ## 1.1.0-rc.2 - 2026-12-11
 
 - Restore command-header Keychron layer/key badges, including Extrude: F4 / X and Revolve: F4 / R.
