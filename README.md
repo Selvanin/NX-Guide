@@ -12,10 +12,12 @@ The v1.1.0 release candidate adds method maps to all 94 existing command groups.
 
 - `index.html`: original command data, diagrams, filtering and base styles.
 - `option-data.js`: independently authored method notes keyed by diagram family; two line/arc groups intentionally share notes.
+- `keychron-shortcuts.js`: 152-row snapshot of the Keychron reference table and explicit associations with 48 guide groups. A badge shows layer/key; expand it for the exact NX shortcut. Groups without a listed mapping are marked. This table differs from `keymap.c` and does not prove which firmware or NX bindings are currently installed.
 - `enhancements.js`, `enhancements.css`: progressive method panels and 3D concepts.
 - `validate.cjs`: data, dependency and syntax validation.
 - `browser-test.cjs`: real Chrome behavior checks and review screenshots.
 - `CHANGELOG.md`: version history, limits and release gate.
+- `refresh-preview.cjs`: bundle the current guide for the local review server, using `node refresh-preview.cjs`.
 
 ## Checks
 

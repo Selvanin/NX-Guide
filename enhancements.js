@@ -1,5 +1,17 @@
 /* Progressive command explorer; no dependencies or network requests. */
 function escapeText(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function keychronMappings(item) {
+  const keys = KEYCHRON_REFERENCE.groups[item[5]] || [];
+  return keys.map(key => KEYCHRON_REFERENCE.rows.find(row => row.layer + row.key === key));
+}
+function keychronSearchText(item) {
+  return keychronMappings(item).map(row => `${row.name} ${row.layer} ${row.key} ${row.layer} \u00b7 ${row.key} ${row.shortcut}`).join(' ');
+}
+function keychronBadges(item) {
+  const rows=keychronMappings(item);
+  if(!rows.length) return '<span class="keychron-unlisted">Keychron: no mapping in reference table</span>';
+  return rows.map(row=>`<details class="keychron-badge"><summary aria-label="${escapeText(row.name)}: Keychron layer ${row.layer}, key ${row.key}. Show NX shortcut.">${escapeText(row.name)}: <kbd>${row.layer}</kbd> &middot; <kbd>${row.key}</kbd></summary><div class="keychron-output">NX shortcut: <kbd>${escapeText(row.shortcut)}</kbd></div></details>`).join('');
+}
 function optionPanel(item) {
   const index = ITEMS.indexOf(item);
   const notes = OPTION_NOTES[item[5]];
@@ -79,6 +91,8 @@ renderCards = function() {
     const item=ITEMS.find(x=>x[3]===id && x[2]===name);
     if(!item) return;
     card.id=`command-${ITEMS.indexOf(item)}`;
+    const meta=card.querySelector('.card-meta');
+    meta.insertAdjacentHTML('beforeend',`<div class="keychron-badges" aria-label="Keychron reference shortcuts">${keychronBadges(item)}</div>`);
     card.insertAdjacentHTML('beforeend',optionPanel(item));
   });
   const status=document.getElementById('resultStatus');
@@ -87,6 +101,7 @@ renderCards = function() {
 document.getElementById('searchInput').setAttribute('aria-label','Search command names, descriptions and methods');
 document.getElementById('subcatFilter').setAttribute('aria-label','Filter by subcategory');
 document.getElementById('themeToggle').setAttribute('aria-label','Toggle light or dark theme');
+document.querySelector('.release-bar').insertAdjacentHTML('beforeend','<p class="keychron-help">Keychron: F4 &middot; X means select layer F4, then press X. Open a badge for the NX shortcut. <a href="https://github.com/Selvanin/keychron-nx-keymap/blob/main/index.html" target="_blank" rel="noopener noreferrer">Reference mappings</a>; NX bindings must match.</p>');
 renderCards();
 function openCommandHash() {
   const match=location.hash.match(/^#command-(\d+)$/);
@@ -102,7 +117,10 @@ addEventListener('hashchange',openCommandHash);
 openCommandHash();
 // Print all method notes, then restore the reader's collapsed state.
 let printOpen=[];
+let printShortcutsOpen=[];
 addEventListener('beforeprint',()=>{
+  printShortcutsOpen=Array.from(document.querySelectorAll('.keychron-badge')).map(d=>d.open);
+  document.querySelectorAll('.keychron-badge').forEach(d=>d.open=true);
   printOpen=Array.from(document.querySelectorAll('.command-options')).map(d=>d.open);
   document.querySelectorAll('.command-options').forEach(d=>{
     d.open=true;
@@ -112,4 +130,7 @@ addEventListener('beforeprint',()=>{
     d.appendChild(list);
   });
 });
-addEventListener('afterprint',()=>document.querySelectorAll('.command-options').forEach((d,i)=>{d.open=printOpen[i];d.querySelector('.print-methods')?.remove();}));
+addEventListener('afterprint',()=>{
+  document.querySelectorAll('.keychron-badge').forEach((d,i)=>d.open=printShortcutsOpen[i]);
+  document.querySelectorAll('.command-options').forEach((d,i)=>{d.open=printOpen[i];d.querySelector('.print-methods')?.remove();});
+});

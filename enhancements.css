@@ -18,6 +18,17 @@
 .cmd-card { scroll-margin-top:290px; min-width:0; }
 :focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
 .print-methods { display:none; }
+.keychron-badges { display:flex; flex-wrap:wrap; gap:6px; width:100%; margin-top:3px; }
+.keychron-badge { border:1px solid var(--border); border-radius:5px; background:var(--surface-subtle); font-size:.72rem; color:var(--text-secondary); max-width:100%; }
+.keychron-badge summary { cursor:pointer; padding:3px 7px; list-style:none; }
+.keychron-badge summary::-webkit-details-marker { display:none; }
+.keychron-badge summary::after { content:' +'; color:var(--muted); }
+.keychron-badge[open] summary::after { content:' -'; }
+.keychron-badge kbd { font:inherit; font-weight:650; }
+.keychron-output { padding:3px 7px 6px; border-top:1px solid var(--border); overflow-wrap:anywhere; }
+.keychron-unlisted { font-size:.72rem; color:var(--muted); }
+.keychron-help { flex-basis:100%; color:var(--text-secondary); }
+@media print { .keychron-output { display:block; } }
 .search-row > *, .brand-left, .title-wrap { min-width:0; max-width:100%; }
 .search-box { min-width:0; }
 .icon-btn { width:auto; min-width:44px; padding:0 8px; }

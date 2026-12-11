@@ -18,6 +18,14 @@ let ws;
  for(let i=0;i<100;i++){if(await evaluate('document.querySelectorAll(".command-options").length===94'))break;await new Promise(r=>setTimeout(r,100));}
  assert.equal(await evaluate('document.querySelectorAll(".cmd-card").length'),94);
  assert.equal(await evaluate('document.querySelectorAll(".command-options").length'),94);
+ assert.ok(await evaluate(`document.getElementById('command-58').querySelector('.keychron-badges').textContent.includes('Extrude: F4')`));
+ assert.ok(await evaluate(`document.getElementById('command-58').querySelector('.keychron-badges').textContent.includes('Revolve: F4')`));
+ assert.equal(await evaluate(`document.getElementById('command-58').querySelectorAll('.keychron-badge').length`),2);
+ await evaluate(`document.getElementById('searchInput').value='F4 X';renderCards()`);
+ assert.ok(await evaluate(`document.getElementById('command-58') !== null`));
+ await evaluate(`document.getElementById('searchInput').value='Alt + Shift + R';renderCards()`);
+ assert.ok(await evaluate(`document.getElementById('command-58') !== null`));
+ await evaluate(`document.getElementById('searchInput').value='';renderCards()`);
  const commandCount=await evaluate('ITEMS.length');
  for(let i=0;i<commandCount;i++) {
   const count=await evaluate(`OPTION_NOTES[ITEMS[${i}][5]].length`);
